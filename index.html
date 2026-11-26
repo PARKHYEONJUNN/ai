@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>오늘 뭐 입지? — 옷장 AI 코디</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">옷</span><span>옷장<span class="brand-ai">AI</span></span></a>
+      <div class="side-label">메뉴</div>
+      <nav class="side-nav" aria-label="주 메뉴">
+        <a class="nav-item active" href="#top"><span class="nav-icon">◉</span>오늘의 코디</a>
+        <a class="nav-item" href="#wardrobe"><span class="nav-icon">▦</span>내 옷장 <span class="nav-count" id="nav-count">0</span></a>
+      </nav>
+      <div class="side-note"><span class="sparkle">✳</span><strong>매일 아침, 더 가볍게</strong><p>날씨와 일정에 꼭 맞는 코디를 찾아드려요.</p></div>
+      <div class="side-bottom"><span class="avatar">나</span><span><strong>나의 스타일</strong><small>내 옷장으로 추천받기</small></span><span class="more">···</span></div>
+    </aside>
+
+    <main id="top">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">옷</span> 옷장<span class="brand-ai">AI</span></div><div class="today-label"><span class="sun-dot"></span> 나만의 데일리 스타일</div><button class="profile-button" aria-label="프로필">나</button></header>
+      <div class="page-wrap">
+        <section class="welcome">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY STYLING</div><h1>오늘 뭐 입지<span class="question">?</span></h1><p>날씨와 오늘의 일정에 딱 맞는 코디를 골라볼까요?</p></div>
+          <div class="date-pill"><span>◷</span><span id="today-date">오늘</span></div>
+        </section>
+
+        <section class="setup-grid" aria-label="추천 조건 설정">
+          <div class="panel context-panel">
+            <div class="panel-heading"><div class="step">01</div><div><h2>오늘의 상황</h2><p>어디에 가나요?</p></div><span class="heading-icon">↗</span></div>
+            <div class="chip-list" id="occasion-list">
+              <button class="choice-chip selected" data-value="캠퍼스 / 출근">캠퍼스 / 출근</button><button class="choice-chip" data-value="발표 / 면접">발표 / 면접</button><button class="choice-chip" data-value="데이트">데이트</button><button class="choice-chip" data-value="가벼운 외출">가벼운 외출</button><button class="choice-chip" data-value="특별한 일정">특별한 일정</button>
+            </div>
+            <label class="field-label" for="occasion-detail">오늘의 일정 <span>선택</span></label><input class="text-field" id="occasion-detail" maxlength="40" placeholder="예: 조별과제 발표가 있어요" />
+          </div>
+          <div class="panel weather-panel">
+            <div class="panel-heading"><div class="step">02</div><div><h2>오늘의 날씨</h2><p>현재 기온과 하늘 상태를 알려주세요</p></div><span class="heading-icon weather-icon">☼</span></div>
+            <div class="weather-input-row"><label class="field-label" for="temperature">현재 기온</label><div class="temp-input"><input id="temperature" type="number" value="18" min="-15" max="40" aria-label="현재 기온 섭씨"/><span>°C</span><div class="temp-range"><button id="temp-down" aria-label="기온 낮추기">−</button><button id="temp-up" aria-label="기온 높이기">+</button></div></div></div>
+            <div class="field-label weather-label">하늘 상태</div><div class="weather-options" id="weather-list"><button class="weather-choice selected" data-value="맑음"><span>☀</span>맑음</button><button class="weather-choice" data-value="흐림"><span>☁</span>흐림</button><button class="weather-choice" data-value="비"><span>☂</span>비</button><button class="weather-choice" data-value="바람"><span>≋</span>바람</button></div>
+          </div>
+        </section>
+
+        <section class="wardrobe-section" id="wardrobe">
+          <div class="section-title-row"><div><div class="section-kicker">MY CLOSET</div><h2>내 옷장 <span class="count-badge" id="wardrobe-count">0</span></h2><p>가지고 있는 옷을 등록하면 더 정확한 추천을 받을 수 있어요.</p></div><button class="outline-button" id="open-add"><span>＋</span> 옷 등록하기</button></div>
+          <div class="wardrobe-content" id="wardrobe-content"></div>
+        </section>
+
+        <section class="recommend-section">
+          <div class="recommend-copy"><span class="recommend-icon">✳</span><div><strong>오늘의 코디, 준비됐어요?</strong><p>내 옷장에서 오늘의 베스트 조합을 찾아드릴게요.</p></div></div>
+          <button class="primary-button" id="recommend-button"><span>✦</span> AI 코디 추천받기 <span class="button-arrow">→</span></button>
+        </section>
+        <section class="result-section" id="result-section" aria-live="polite"></section>
+        <footer class="footer"><span>옷장<span class="brand-ai">AI</span></span><span>나만의 옷으로, 오늘을 더 잘 입기</span><span class="footer-dot">●</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav"><a class="active" href="#top"><span>◉</span>오늘</a><a href="#wardrobe"><span>▦</span>내 옷장</a></nav>
+
+  <dialog id="add-dialog" class="add-dialog"><form id="item-form" method="dialog"><div class="dialog-top"><div><div class="section-kicker">ADD TO YOUR CLOSET</div><h2>옷장에 옷 추가하기</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="닫기">×</button></div><p class="dialog-description">자주 입는 옷부터 가볍게 등록해보세요.</p>
+    <label class="field-label" for="item-name">옷 이름 <span class="required">필수</span></label><input class="text-field" id="item-name" maxlength="20" placeholder="예: 오버핏 블레이저" />
+    <div class="form-row"><div><label class="field-label" for="item-category">카테고리</label><select class="text-field" id="item-category"><option>상의</option><option>하의</option><option>아우터</option><option>신발</option></select></div><div><label class="field-label">두께감</label><select class="text-field" id="item-weight"><option>보통</option><option>얇음</option><option>두꺼움</option></select></div></div>
+    <label class="field-label">대표 색상</label><div class="swatch-list" id="swatch-list"><button type="button" class="swatch selected" data-color="블랙" style="--swatch:#172033" aria-label="블랙"></button><button type="button" class="swatch" data-color="화이트" style="--swatch:#fff" aria-label="화이트"></button><button type="button" class="swatch" data-color="네이비" style="--swatch:#253a67" aria-label="네이비"></button><button type="button" class="swatch" data-color="베이지" style="--swatch:#d5c4a7" aria-label="베이지"></button><button type="button" class="swatch" data-color="데님" style="--swatch:#668bb8" aria-label="데님"></button><button type="button" class="swatch" data-color="그레이" style="--swatch:#89909d" aria-label="그레이"></button><button type="button" class="swatch" data-color="올리브" style="--swatch:#687658" aria-label="올리브"></button><button type="button" class="swatch" data-color="크림" style="--swatch:#f7f0df" aria-label="크림"></button></div>
+    <div class="form-error" id="form-error"></div><button class="primary-button save-button" type="submit">내 옷장에 추가하기 <span>→</span></button>
+  </form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
